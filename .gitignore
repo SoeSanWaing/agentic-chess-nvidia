@@ -14,5 +14,9 @@ engines/*.bin
 engines/stockfish*
 !engines/README.md
 
+# Extracted Stockfish download folder (Windows binary + sources, ~98MB).
+# Not needed in the repo; Streamlit Cloud installs Linux stockfish via packages.txt.
+stockfish/
+
 # Logs
 *.log
