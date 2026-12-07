@@ -66,16 +66,17 @@ REQUEST_TIMEOUT = 5  # seconds for HTTP calls between agent and server
 # Resource guardrails (keep the machine safe)
 # ---------------------------------------------------------------------------
 # Stockfish: small fixed budget per analysis call.
-STOCKFISH_LIMIT_SECONDS = float(os.environ.get("STOCKFISH_LIMIT_SECONDS", "0.1"))
-STOCKFISH_THREADS = int(os.environ.get("STOCKFISH_THREADS", "1"))
-STOCKFISH_HASH_MB = int(os.environ.get("STOCKFISH_HASH_MB", "32"))
+STOCKFISH_LIMIT_SECONDS = float(_get("STOCKFISH_LIMIT_SECONDS", "0.1"))
+STOCKFISH_THREADS = int(_get("STOCKFISH_THREADS", "1"))
+STOCKFISH_HASH_MB = int(_get("STOCKFISH_HASH_MB", "32"))
 
-# LLM: hard timeout so a slow/hung cloud call never blocks forever.
-LLM_TIMEOUT = float(os.environ.get("LLM_TIMEOUT", "10"))
+# LLM: hard timeout so a slow/hung cloud call never blocks forever. Reasoning
+# models think before answering, so default generously (override via secret).
+LLM_TIMEOUT = float(_get("LLM_TIMEOUT", "45"))
 
-# Loop pacing: minimum seconds between an agent's moves, so the game idles
-# between turns instead of hammering the server/engine.
-MIN_SECONDS_BETWEEN_MOVES = float(os.environ.get("MIN_SECONDS_BETWEEN_MOVES", "1.0"))
+# Loop pacing: minimum seconds between an agent's moves. ~2.5s keeps request
+# rate under the NVIDIA free-tier limit (40 rpm) and idles between turns.
+MIN_SECONDS_BETWEEN_MOVES = float(_get("MIN_SECONDS_BETWEEN_MOVES", "2.5"))
 
 # How many times an agent retries after an illegal-move rejection before it
 # falls back to a guaranteed-legal move.
@@ -92,21 +93,21 @@ NVIDIA_API_KEY: Optional[str] = _get("NVIDIA_API_KEY")
 LLM_MODEL = _get("LLM_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
 # Sampling / reasoning options (used when supported by the model).
-LLM_TEMPERATURE = float(os.environ.get("LLM_TEMPERATURE", "0.6"))
-LLM_TOP_P = float(os.environ.get("LLM_TOP_P", "0.95"))
+LLM_TEMPERATURE = float(_get("LLM_TEMPERATURE", "0.6"))
+LLM_TOP_P = float(_get("LLM_TOP_P", "0.95"))
 # Reasoning models emit a "thinking" stream; this bounds it. 0 disables.
-LLM_REASONING_BUDGET = int(os.environ.get("LLM_REASONING_BUDGET", "512"))
+LLM_REASONING_BUDGET = int(_get("LLM_REASONING_BUDGET", "512"))
 # Upper bound on generated tokens (answer, excluding reasoning on most models).
-LLM_MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1024"))
+LLM_MAX_TOKENS = int(_get("LLM_MAX_TOKENS", "1024"))
 
 # Judge reason prose source: "template" (no LLM calls, saves API requests) or
 # "llm" (one extra request per move for natural-language reasons). The move
 # LABEL always comes from Stockfish regardless, so accuracy is unaffected.
-JUDGE_REASON_MODE = os.environ.get("JUDGE_REASON_MODE", "template").strip().lower()
+JUDGE_REASON_MODE = str(_get("JUDGE_REASON_MODE", "template")).strip().lower()
 
 # Let the agent model REASON before answering (reasoning models only). On =
 # better moves but slower; uses LLM_REASONING_BUDGET tokens of "thinking".
-LLM_ENABLE_THINKING = os.environ.get("LLM_ENABLE_THINKING", "true").strip().lower() in (
+LLM_ENABLE_THINKING = str(_get("LLM_ENABLE_THINKING", "true")).strip().lower() in (
     "1", "true", "yes", "on"
 )
 
