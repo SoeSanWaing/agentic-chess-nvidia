@@ -137,6 +137,18 @@ def _resolve_stockfish() -> str:
     if on_path:
         return on_path
 
+    # The Debian/Ubuntu 'stockfish' apt package (used by Streamlit Cloud via
+    # packages.txt) installs to /usr/games/stockfish, which is often NOT on the
+    # PATH of the app process. Probe the known locations directly.
+    for cand in (
+        "/usr/games/stockfish",
+        "/usr/bin/stockfish",
+        "/usr/local/bin/stockfish",
+        "/bin/stockfish",
+    ):
+        if Path(cand).is_file():
+            return cand
+
     # Fall back to the explicit value (even if missing) or the local default,
     # so the "not found" path is handled gracefully downstream.
     return explicit or str(local_exe)
