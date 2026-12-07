@@ -1,0 +1,18 @@
+# Environments
+.venv/
+soccer_a/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Engine binaries & books (user-provided, large)
+engines/*.exe
+engines/*.bin
+engines/stockfish*
+!engines/README.md
+
+# Logs
+*.log

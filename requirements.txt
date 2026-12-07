@@ -1,0 +1,27 @@
+# Agentic Chess dependencies (Python 3.11)
+
+# Web server + API (mirrors the soccer "pitch" server)
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.0
+
+# Chess rules engine, opening book, and Stockfish (UCI) interface
+chess>=1.10
+
+# LLM agents via NVIDIA NIM cloud API (OpenAI-compatible endpoint, no GPU)
+openai>=1.0
+
+# Dashboard + charts
+streamlit>=1.28
+matplotlib>=3.7
+pandas>=2.0
+
+# HTTP client + env loading
+requests>=2.31
+python-dotenv>=1.0
+
+# Tests
+pytest>=7.4
+pytest-mock>=3.11
+requests-mock>=1.11
+hypothesis>=6.82
